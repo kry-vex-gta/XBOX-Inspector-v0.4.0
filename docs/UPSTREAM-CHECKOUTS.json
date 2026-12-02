@@ -1,0 +1,372 @@
+{
+    "schema":  "xbox-inspector-upstream-checkouts/1",
+    "checked_at":  "2026-12-02T12:06:46.9136265Z",
+    "project":  "C:\\Users\\1\\Documents\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\ggg\\xbox-inspector-v0.4.0",
+    "sources":  [
+                    {
+                        "name":  "VIctory-xmem",
+                        "url":  "https://github.com/lobomfz/VIctory-xmem.git",
+                        "commit":  "d04424865976b18bc0eab85f376e8fef1fe71218",
+                        "checkout_path":  "C:\\Users\\1\\Documents\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\ggg\\xbox-inspector-v0.4.0\\work\\upstream\\VIctory-xmem",
+                        "selected_files":  [
+                                               {
+                                                   "path":  "crates/victory-gpu/src/card_pool.rs",
+                                                   "size":  10145,
+                                                   "sha256":  "35748c2f3c74c1fca22c50bcce8eca50dc12df6530db041f225c7f3d8d46c47f"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/gpuvm.rs",
+                                                   "size":  6290,
+                                                   "sha256":  "5fd32ce72236b8fb17c6736f3053fe69ee66dd73b8467155a6e215b4b8948131"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/memory/card.rs",
+                                                   "size":  4330,
+                                                   "sha256":  "c9cba25c272dd56dee70e4304cdc63869e5941f46069ec0789b022ecfc9cbb1e"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/memory/loop_probe.rs",
+                                                   "size":  8267,
+                                                   "sha256":  "6a836e32df4fbd6199f7219e836f49648b5784097bf52786a71db3dab44079fd"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/memory/ray_probe.rs",
+                                                   "size":  3814,
+                                                   "sha256":  "7bebcd688aef5cc0eab270256a59c35455f565d74d6a8859cd436446213d0a03"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/flush.rs",
+                                                   "size":  2793,
+                                                   "sha256":  "3de7815ce417248a5338d18b737e5b2b2d033187675f098d9ec450cfef287143"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/host.rs",
+                                                   "size":  73338,
+                                                   "sha256":  "4a53474c8f5a485a8ac9831367bf70928843df5611a735bb65543b9b929621b7"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/known.rs",
+                                                   "size":  31902,
+                                                   "sha256":  "42084f54c243379deb18035277275cbb93ca98c08ca4791010d1b2722e5b3842"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/known/writer.rs",
+                                                   "size":  2388,
+                                                   "sha256":  "d1d0df39cf6001a94b9cd45b7133d1d4d361aad2ec33b211bdfab88969808266"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/library.rs",
+                                                   "size":  49647,
+                                                   "sha256":  "fc77bd7b9b8b77c1825a6a84a85b7c9b65a0074921dc5c561fc22cf8e13a5539"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/make.rs",
+                                                   "size":  34947,
+                                                   "sha256":  "312e4e787a205c06cb39c047268949a844f25228334ad72a3922d1b324a293cc"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/prepared.rs",
+                                                   "size":  12700,
+                                                   "sha256":  "ec18c3f7409b1062c3063cddde50002b759eabefaa78c3e54b9f20a5a56af348"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/variants.rs",
+                                                   "size":  5507,
+                                                   "sha256":  "73d7a4875817d14a7335b315de3a8d0c928bd93d5b31fe02f9495f1b06eda069"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/queue/behind.rs",
+                                                   "size":  50005,
+                                                   "sha256":  "b4b9e72d48a0403c363eb1d42d48e2cb911fbdc31eb31f74202baa2573dc7979"
+                                               }
+                                           ]
+                    },
+                    {
+                        "name":  "mandy",
+                        "url":  "https://github.com/ProjectLeonida/mandy.git",
+                        "commit":  "a917c54d6aff8c9ef5dda2d8ebf938cb5c693902",
+                        "checkout_path":  "C:\\Users\\1\\Documents\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\ggg\\xbox-inspector-v0.4.0\\work\\upstream\\mandy",
+                        "selected_files":  [
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/descriptor/host.rs",
+                                                   "size":  405447,
+                                                   "sha256":  "ac2ec84bbcd0346d66fe4f5e05c8cd15687945e9acfa6f21eeaa332b9302269d"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/descriptor/host/listed_raw_tests.rs",
+                                                   "size":  21651,
+                                                   "sha256":  "30e04ccab89337d5761dab00b2ab36fb67cbd170817b821f12c0994ea067c202"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/fence.rs",
+                                                   "size":  9975,
+                                                   "sha256":  "1b55b7bc30b9b30d14b105c46077e2f54eb469ba62e94c0ed07059de95d0f9d3"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/frame.rs",
+                                                   "size":  11250,
+                                                   "sha256":  "d0ac3bcbc34927be8cec3adf4c3b08ec49396de30d1a3a4fa243aa79b7270a27"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/pipeline/host.rs",
+                                                   "size":  109017,
+                                                   "sha256":  "b7b902d9bcfdc54aa207b419b18bab1ca16cf9e56edf2cb214483bded9bab469"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/pipeline/known.rs",
+                                                   "size":  21584,
+                                                   "sha256":  "cb0f3c715af6673405b9387d5b9825375d9afd561afd98b7cce39db6a0b0d3f6"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/pipeline/library.rs",
+                                                   "size":  45874,
+                                                   "sha256":  "0bc6a69ea7489bf07431ef7031f02e540741db8072d8464f9d3e4400a17da7ba"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/pipeline/make.rs",
+                                                   "size":  77252,
+                                                   "sha256":  "e9a1f4c29b1ca67471d7a81a9c72a859e6d7ff7609f45a2a1447a0a4d090d140"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/pipeline/places.rs",
+                                                   "size":  49595,
+                                                   "sha256":  "aca7e36835566893a3af6c654b7032490636952f965961daea69583b2597d7e8"
+                                               },
+                                               {
+                                                   "path":  "d3d12/crates/leonida-gpu/src/pipeline/places/tests.rs",
+                                                   "size":  50268,
+                                                   "sha256":  "b239c04b2559baeadf80fd519a9a63de1035dd4bba6214883c17f7f529a1d1fe"
+                                               },
+                                               {
+                                                   "path":  "runtime/shims/dstorage.cpp",
+                                                   "size":  83164,
+                                                   "sha256":  "43db7856894b3a1c2ec5e9c9788ae0e7d0429586e873046b250cfb1a7ecf7b4a"
+                                               },
+                                               {
+                                                   "path":  "runtime/shims/dstorage_xs_abi.h",
+                                                   "size":  17466,
+                                                   "sha256":  "c3b38e51afe2ecf66d236614283818630466eb7c552f7bab628a8f30ce29cfe2"
+                                               }
+                                           ]
+                    },
+                    {
+                        "name":  "ReVIctory",
+                        "url":  "https://github.com/HendersonC20/revictory.git",
+                        "commit":  "2701037820d2fc300e69b30b26e841e072d577c3",
+                        "checkout_path":  "C:\\Users\\1\\Documents\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\ggg\\xbox-inspector-v0.4.0\\work\\upstream\\ReVIctory",
+                        "selected_files":  [
+                                               {
+                                                   "path":  "crates/victory-gpu/src/descriptor/host.rs",
+                                                   "size":  429300,
+                                                   "sha256":  "083a5487ed79f9d5aef823524d1cfdfe00a92e994974c3dd7388b4618dc9df27"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/frame.rs",
+                                                   "size":  15534,
+                                                   "sha256":  "19756484bb5db6bead4f92b86b8f1600d58a73ea1ce9d751aef13c67063619d5"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/aside.rs",
+                                                   "size":  11713,
+                                                   "sha256":  "f0dc3dc0dac079b4178c4c9ac51c784f3cb74c516c358da195e12198d24fa535"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/awake.rs",
+                                                   "size":  10172,
+                                                   "sha256":  "bc9856e36064cf513af6713b8befd143c9eda1d5d504fe483e4e084f5bc1c4de"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/card_steps.rs",
+                                                   "size":  65994,
+                                                   "sha256":  "4bc9de3b61beda81355ae94f1545e73c79e25e42d4d8db166cc6d6d534255b2e"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/indirects.rs",
+                                                   "size":  5996,
+                                                   "sha256":  "fd19581e6f9102810d0d0e79d7905e344202e4d4465a149b005af7c66fc48f04"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/joints.rs",
+                                                   "size":  8253,
+                                                   "sha256":  "ca9f4b75f6d69495970b05363f5cf874892815daf69f2da30ea0611dde3aff6d"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/panel.rs",
+                                                   "size":  35613,
+                                                   "sha256":  "bd95d57f97a739127ffc3bf5032ecc0603330d5b84d15a71c6e0ec30b120fbec"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/place.rs",
+                                                   "size":  16368,
+                                                   "sha256":  "2fbb783e2a74d1f54924e793549324077ae82dbe89731906ed16e96be8c42c8e"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/preludes.rs",
+                                                   "size":  12556,
+                                                   "sha256":  "654f20a3e3fa78b7154a8a29cf86d58cc978438c083264cb20529df154bbbc21"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/rec.rs",
+                                                   "size":  21766,
+                                                   "sha256":  "7bbdbd434e5b8e2584586d8dc2afd19b52bf37607c03baf9195ffd7afbc553ca"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/rtstamps.rs",
+                                                   "size":  11026,
+                                                   "sha256":  "635574fb68c4a0225c9675d60e33633330d267565a40a04dc8605f155bcb236b"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/send.rs",
+                                                   "size":  14101,
+                                                   "sha256":  "8f810b57535b884ccbb72f754f966436a33f43c2aa210af575c82cd89dd19295"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/send_stage.rs",
+                                                   "size":  11421,
+                                                   "sha256":  "9f88f56f58f3b58821436e470679880dcc8df732f1851bb551141c00d4f7d04a"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/spans.rs",
+                                                   "size":  9790,
+                                                   "sha256":  "28c19a4832aa58f16a8c9c581ab660a925f5e9b473f3ee6d6221590b54bd3658"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/stamps.rs",
+                                                   "size":  6981,
+                                                   "sha256":  "30d6c0ccca2bbeccd2e48498c88c53e7a8b4294b3f3b3a5bbe43a2c4089466c2"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/torn.rs",
+                                                   "size":  13636,
+                                                   "sha256":  "0d4c11ed5408c6653806bf23d094c321c51ae13c8599c02eb65d0a5857d5199b"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/traffic.rs",
+                                                   "size":  3212,
+                                                   "sha256":  "90b229466ee49057faaf6a01f8fc1e7b8945dbc728bd1e32d27d8f123567d734"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/upcheck.rs",
+                                                   "size":  57771,
+                                                   "sha256":  "db42e8ad6161819353d59092a570b658fd1152747e577ec6faf200b5d8478f8f"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/host/upq.rs",
+                                                   "size":  17618,
+                                                   "sha256":  "7c31cf086b1d9ddc3cf13ea3daee1e63510c66656ffa6ba431032718355bfb59"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/host.rs",
+                                                   "size":  72361,
+                                                   "sha256":  "6dc6530d781b3af0e28eb89c7bd560f4e7b0ce8b03d4af21a6e31f3b96ed32ad"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/known.rs",
+                                                   "size":  36995,
+                                                   "sha256":  "f6e84a9291a0a10b4e988af7c9788af0f0f4729679b98a3eddfbeda60504729a"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/known/writer.rs",
+                                                   "size":  2250,
+                                                   "sha256":  "da3f6700778190928d965f919bd4afa428b1c003d58520f9013d43c1bbe2b2d3"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/library.rs",
+                                                   "size":  45841,
+                                                   "sha256":  "0521b248c24864b6f5e1df0ebb3c8e8d17df13fd6e04db650f445635de28ad22"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/pipeline/make.rs",
+                                                   "size":  33710,
+                                                   "sha256":  "c2bdea6a283d0bdd5c10a586776331f906de2514502475a102c36f6419392b7a"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-gpu/src/queue/behind.rs",
+                                                   "size":  74336,
+                                                   "sha256":  "d40dd4d52da373f571c8f646e6a1ec11f98f269033da7920de910bf4b1223d6f"
+                                               },
+                                               {
+                                                   "path":  "crates/victory-hle/src/modules/dstorage.rs",
+                                                   "size":  131168,
+                                                   "sha256":  "4b243d1532af63672123dfc632426ecb8cf09e39c6ddb4f98d802a4d62a86d4d"
+                                               }
+                                           ]
+                    },
+                    {
+                        "name":  "Leila",
+                        "url":  "https://github.com/tshadofr/Leila.git",
+                        "commit":  "9f22c1ab143fc49abb7dbb12741015423403ca4c",
+                        "checkout_path":  "C:\\Users\\1\\Documents\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\ggg\\xbox-inspector-v0.4.0\\work\\upstream\\Leila",
+                        "selected_files":  [
+                                               {
+                                                   "path":  "engine/patches/0006-Leila-the-pipeline-library-keeps-pipelines-whose-sta.patch",
+                                                   "size":  8522,
+                                                   "sha256":  "1087e36279318430576f3a7b45b1d4950efe805320adcb5fd99570e18f57c23b"
+                                               },
+                                               {
+                                                   "path":  "engine/patches/0014-Leila-the-preload-builds-only-the-pipelines-runs-dre.patch",
+                                                   "size":  1947,
+                                                   "sha256":  "3cfb9c2b70bec5acc7d6898fec4ccf1d6735e07740b94c86fa0093f97b892b47"
+                                               }
+                                           ]
+                    },
+                    {
+                        "name":  "victory-amd",
+                        "url":  "https://github.com/eikkapine/victory-amd.git",
+                        "commit":  "a60ac13880928c61c1cc3013b07ae1781039bbc1",
+                        "checkout_path":  "C:\\Users\\1\\Documents\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\ggg\\xbox-inspector-v0.4.0\\work\\upstream\\victory-amd",
+                        "selected_files":  [
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/descriptor/host.rs",
+                                                   "size":  320403,
+                                                   "sha256":  "88e96886f83653e337275ec0501f8be070136b66010e2b187ba7a5e60a3556ce"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/frame.rs",
+                                                   "size":  14329,
+                                                   "sha256":  "b5bf8be58c51d7c577f0d3086c6205bf6d7cf48bbfbdd5870a39cfcec42c6f78"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/memory.rs",
+                                                   "size":  58622,
+                                                   "sha256":  "2959a74247e13252a8580fab3ae36702ba5fa0cbd5a7a788c50ffab4c4c52b14"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/pipeline/host.rs",
+                                                   "size":  72286,
+                                                   "sha256":  "a1a29991b9e52ffa2c2813f40d9d2517dee2d0821156fc4f009bad8af022cec3"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/pipeline/known.rs",
+                                                   "size":  25783,
+                                                   "sha256":  "1c9c46ea98eb00b4f449ea7c347b1cec924182be811519d8c20b2d3d87a28974"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/pipeline/known/writer.rs",
+                                                   "size":  4744,
+                                                   "sha256":  "79e7a53881319b69c4d7a6a7c86a255525aa1beb472ef05560575e97ab66201f"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/pipeline/library.rs",
+                                                   "size":  50405,
+                                                   "sha256":  "401dd0c9d7b258615f3345aef452c0a9d50abd2f675ec7bee9932bf43ca503ac"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/pipeline/make.rs",
+                                                   "size":  39752,
+                                                   "sha256":  "60f3a50b34c97e7ad840ac3af75100e42bacefac67d0b4117e24cc268ce6fe68"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/pipeline/sampler_order.rs",
+                                                   "size":  13690,
+                                                   "sha256":  "a43d2b45b8a460f8c234e579167e5aca79c71a2928e18313a848ac568841ba87"
+                                               },
+                                               {
+                                                   "path":  "crates/jaxe-gpu/src/queue/behind.rs",
+                                                   "size":  60372,
+                                                   "sha256":  "9792896ff69bd482c1657d5cd2b3789b8cef51c2edd0be57d85f28a11b3de86b"
+                                               }
+                                           ]
+                    }
+                ]
+}

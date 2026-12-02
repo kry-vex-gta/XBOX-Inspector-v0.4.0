@@ -1,0 +1,5 @@
+This crate's registry archive does not ship a separate licence file.
+Crate: egui-winit 0.31.1
+Declared licence (from its Cargo.toml): MIT OR Apache-2.0
+See the crate's Cargo.toml in the cargo registry for the authoritative
+licence declaration; the licence text is available from the crate source.

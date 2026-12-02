@@ -1,0 +1,9 @@
+[package]
+name = "xbs-upscale"
+description = "DLSS/FSR mode planning, camera constants, letterbox bands and frame pacing (ported from VIctory)"
+version.workspace = true
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]

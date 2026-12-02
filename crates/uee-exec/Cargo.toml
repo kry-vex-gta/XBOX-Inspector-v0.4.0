@@ -1,0 +1,10 @@
+[package]
+name = "uee-exec"
+description = "UEE execution backend: maps, protects and runs authorized PE fixtures in-process"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+uee-core = { path = "../uee-core" }
+uee-pe = { path = "../uee-pe" }

@@ -1,0 +1,20 @@
+[package]
+name = "uee-cli"
+description = "UEE developer CLI: selftest, pe-check, gate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "uee"
+path = "src/main.rs"
+
+[dependencies]
+uee-core = { path = "../uee-core" }
+uee-pe = { path = "../uee-pe" }
+package-gate = { path = "../package-gate" }
+uee-exec = { path = "../uee-exec" }
+uee-d3d12 = { path = "../uee-d3d12" }
+
+[target.'cfg(windows)'.dependencies]
+serde_json.workspace = true

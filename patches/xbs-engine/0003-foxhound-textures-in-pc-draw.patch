@@ -1,0 +1,52 @@
+--- a/crates/victory-gpu/src/draw.rs
++++ b/crates/victory-gpu/src/draw.rs
+@@ -3970,6 +3970,9 @@
+         // returned here, and a slot whose texture had been streamed out
+         // kept its host copy for as long as the card was full).
+         let mut room = crate::resource::room(memory);
++        // Without room on the card: made in the PC's memory while it has room
++        // (`resource::textures_in_pc`, from foxhound).
++        let mut pc_room = !room && crate::resource::pc_room(memory);
+         // Bytes uploaded by this pass since the card was last asked
+         // whether it has room: asked again every 32 MiB (a pass may upload
+         // 192 MB and more, and one asking a pass let the queue run some
+@@ -4317,10 +4320,12 @@
+             // had its colour only in the launches that entered the world
+             // under the line. `VICTORY_REUPLOAD_WHEN_FULL=0`: refused, as
+             // before.
++            let mut in_pc = false;
+             if !room && is_texture {
+                 let made = rest(1, || heap.handle(index).is_some_and(|handle| host.texture_slot_made_from(index, handle)));
+                 let has_its_texture = reupload_when_full() && made;
+-                if !has_its_texture {
++                in_pc = !has_its_texture && pc_room;
++                if !has_its_texture && !in_pc {
+                     // A slot with no host texture at all is the black face:
+                     // `reupload_when_full` cannot help it. Admit a bounded
+                     // number of first uploads just over the line, up to the
+@@ -4371,6 +4376,9 @@
+                     }
+                 }
+             }
++            // Made in the PC's memory, wherever this slot's host texture is
++            // made from here on, to the end of the slot's turn (foxhound).
++            let _in_pc = in_pc.then(crate::resource::InPc::new);
+             // Gate new host texture creation / staging on commit reserve after
+             // `mapped == 0` reclamation (`texture_slot_gone`) has run, and
+             // before mirroring a slot to an unuploaded texture.
+@@ -4615,13 +4623,14 @@
+             rest(6, || crate::texture::unstage(resource));
+             SPENT.fetch_add(bytes, Ordering::Relaxed);
+             since_asked += bytes;
+-            if first_upload || (room && since_asked >= 32 << 20) {
++            if first_upload || ((room || pc_room) && since_asked >= 32 << 20) {
+                 since_asked = 0;
+                 // The next first-upload check and its window use this same budget sample.
+                 (memory, room) = rest(6, || {
+                     let current = crate::host::host().and_then(|h| h.video_memory());
+                     (current, crate::resource::room(current))
+                 });
++                pc_room = !room && crate::resource::pc_room(memory);
+             }
+             HEAP_TEXTURE_BYTES.fetch_add(bytes, Ordering::Relaxed);
+             HEAP_TEXTURES.fetch_add(1, Ordering::Relaxed);

@@ -1,0 +1,9 @@
+[package]
+name = "package-gate"
+description = "Package presence, integrity and authorization gate (deny by default)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+uee-core = { path = "../uee-core" }

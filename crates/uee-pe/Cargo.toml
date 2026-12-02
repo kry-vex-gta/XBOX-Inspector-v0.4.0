@@ -1,0 +1,9 @@
+[package]
+name = "uee-pe"
+description = "Bounds-checked PE32+/x64 parser, mapper, relocator and import binder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+uee-core = { path = "../uee-core" }

@@ -1,0 +1,90 @@
+{
+  "schema": "xbox-inspector-upstream-manifest/1",
+  "checked_at": "2026-12-02",
+  "workspace": "xbox-inspector-v0.4.0",
+  "workspace_git": false,
+  "checkout_manifest": "docs/UPSTREAM-CHECKOUTS.json",
+  "target": {
+    "os": "Windows x64",
+    "gpu_profile": "nvidia",
+    "gpu": "RTX 5060"
+  },
+  "policy": {
+    "integration": "adapted-engine-core",
+    "vendored_full_repositories": false,
+    "launchers_and_gui": false,
+    "game_specific_menu": false,
+    "package_gate": "deny-by-default",
+    "authorization_bypass": false,
+    "target_game_files_modified": false
+  },
+  "sources": [
+    {
+      "name": "VIctory-xmem",
+      "url": "https://github.com/lobomfz/VIctory-xmem.git",
+      "branch": "main",
+      "commit": "d04424865976b18bc0eab85f376e8fef1fe71218",
+      "license": "GPL-3.0-or-later",
+      "selected_components": ["crates/victory-gpu/src/card_pool.rs", "crates/victory-gpu/src/gpuvm.rs", "crates/victory-gpu/src/memory", "crates/victory-gpu/src/queue", "crates/victory-gpu/src/pipeline"],
+      "excluded_components": ["apps/victory", "Wine", "RADV", "Mesa", "kernel/sysfs setup", "game files"],
+      "adapted_to": ["xbs-render::unified_memory", "uee-d3d12::residency", "xbs-render::pso_queue"],
+      "source_hashes": {},
+      "status": "reference-adapted"
+    },
+    {
+      "name": "mandy",
+      "url": "https://github.com/ProjectLeonida/mandy.git",
+      "branch": "main",
+      "commit": "a917c54d6aff8c9ef5dda2d8ebf938cb5c693902",
+      "license": "GPL-3.0-or-later",
+      "selected_components": ["d3d12/crates/leonida-gpu/src/descriptor", "d3d12/crates/leonida-gpu/src/frame.rs", "d3d12/crates/leonida-gpu/src/fence.rs", "d3d12/crates/leonida-gpu/src/pipeline"],
+      "excluded_components": ["launcher", "mod menu", "game actions", "external game data"],
+      "adapted_to": ["uee-d3d12::frame", "xbs-render::descriptor_pool", "xbs-render::pso_queue"],
+      "source_hashes": {},
+      "status": "reference-adapted"
+    },
+    {
+      "name": "ReVIctory",
+      "url": "https://github.com/HendersonC20/revictory.git",
+      "branch": "main",
+      "commit": "2701037820d2fc300e69b30b26e841e072d577c3",
+      "license": "GPL-3.0-or-later",
+      "selected_components": ["crates/victory-gpu/src/descriptor", "crates/victory-gpu/src/frame.rs", "crates/victory-gpu/src/pipeline", "crates/victory-gpu/src/queue", "crates/victory-gpu/src/host"],
+      "excluded_components": ["overlay", "game-specific UI", "bundled game data", "AMD binaries"],
+      "adapted_to": ["xbs-render::profile", "xbs-render::descriptor_pool", "xbs-render::unified_memory"],
+      "source_hashes": {},
+      "status": "reference-adapted"
+    },
+    {
+      "name": "Leila",
+      "url": "https://github.com/tshadofr/Leila.git",
+      "branch": "main",
+      "commit": "9f22c1ab143fc49abb7dbb12741015423403ca4c",
+      "license": "GPL-3.0",
+      "selected_components": ["engine/patches/0006-Leila-the-pipeline-library-keeps-pipelines-whose-sta.patch", "engine/patches/0014-Leila-the-preload-builds-only-the-pipelines-runs-dre.patch"],
+      "excluded_components": ["launcher", "Tauri", "mod menu", "save decoder", "branding", "download automation"],
+      "adapted_to": ["xbs-render::pso_queue", "xbs-app diagnostics", "pipeline cache policy"],
+      "source_hashes": {},
+      "status": "patch-policy-adapted"
+    },
+    {
+      "name": "victory-amd",
+      "url": "https://github.com/eikkapine/victory-amd.git",
+      "branch": "main",
+      "commit": "a60ac13880928c61c1cc3013b07ae1781039bbc1",
+      "license": "GPL-3.0",
+      "selected_components": ["crates/jaxe-gpu/src/descriptor", "crates/jaxe-gpu/src/frame.rs", "crates/jaxe-gpu/src/memory.rs", "crates/jaxe-gpu/src/pipeline", "crates/jaxe-gpu/src/queue"],
+      "excluded_components": ["apps/jaxe", "AMD DLLs", "driver-specific skip lists", "Linux/RADV setup"],
+      "adapted_to": ["xbs-render::profile", "xbs-render::unified_memory", "xbs-render::descriptor_pool"],
+      "source_hashes": {},
+      "status": "reference-adapted"
+    }
+  ],
+  "verification": {
+    "pinned_checkouts_present": true,
+    "pinned_checkout_manifest": "docs/UPSTREAM-CHECKOUTS.json",
+    "verbatim_upstream_files_vendored": false,
+    "selected_components_are_recorded": true,
+    "source_hashes_pending_for_future_verbatim_imports": true
+  }
+}

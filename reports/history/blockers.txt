@@ -1,0 +1,11 @@
+declared_executable: game_scarlett_master.exe
+executable_found: True
+executable_path: game_scarlett_master.exe
+title_id: 7952987A
+store_id: 9NL3WWNZLZZN
+package_version: 1.0.2.1
+target_device_family: Scarlett
+missing_dependencies: ['xmem.dll', 'd3d12_xs.dll', 'MFPlat.DLL', 'MFReadWrite.dll', 'GameInput.dll', 'chad.dll', 'xg_xs.dll', 'XCRDAPI.dll', 'xapu.dll', 'AcpHal.dll']
+launch_ready: False
+blockers: ['Отсутствуют зависимости: xmem.dll, d3d12_xs.dll, MFPlat.DLL, MFReadWrite.dll, GameInput.dll, chad.dll, xg_xs.dll, XCRDAPI.dll, xapu.dll, AcpHal.dll', 'Статическая проверка. Тестовый запуск не выполнялся.']
+compatibility_layer_status: not_tested: XCL/ScarlettX are external layers; a full permitted package is required

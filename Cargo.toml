@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+exclude = ["engine"]
+members = [
+    "crates/xbs-core",
+    "crates/xbs-ranges",
+    "crates/xbs-report",
+    "crates/xbs-app",
+    "crates/uee-core",
+    "crates/uee-pe",
+    "crates/uee-exec",
+    "crates/uee-d3d12",
+    "crates/xbs-upstream",
+    "crates/xbs-render",
+    "crates/xbs-upscale",
+    "crates/xbs-shim",
+    "crates/xbs-dstorage-abi",
+    "crates/xbs-shader",
+    "crates/package-gate",
+    "crates/uee-cli",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+sha2 = "0.10.8"
+flate2 = { version = "1.0.35", default-features = false, features = ["rust_backend"] }
+serde = { version = "1.0.210", features = ["derive"] }
+serde_json = "1.0.128"
+quick-xml = "0.37.2"
+windows-sys = { version = "0.59.0", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl"] }
+eframe = { version = "0.31.1", default-features = false, features = ["glow", "default_fonts"] }
+rfd = "0.15.0"
+xbs-core = { path = "crates/xbs-core" }
+xbs-ranges = { path = "crates/xbs-ranges" }
+xbs-report = { path = "crates/xbs-report" }
+uee-core = { path = "crates/uee-core" }
+uee-pe = { path = "crates/uee-pe" }
+uee-d3d12 = { path = "crates/uee-d3d12" }
+xbs-upstream = { path = "crates/xbs-upstream" }
+xbs-render = { path = "crates/xbs-render" }
+xbs-upscale = { path = "crates/xbs-upscale" }
+package-gate = { path = "crates/package-gate" }
+xbs-dstorage-abi = { path = "crates/xbs-dstorage-abi" }
+xbs-shader = { path = "crates/xbs-shader" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.release.package.uee-cli]
+# engine CLI is small; LTO per-package is inherited from release profile.
+opt-level = 3

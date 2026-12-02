@@ -1,0 +1,55 @@
+--- a/crates/victory-gpu/src/memguard.rs
++++ b/crates/victory-gpu/src/memguard.rs
+@@ -148,6 +148,39 @@
+     DEFERRED.set(true);
+ }
+ 
++/// XBOX-Inspector: the driver itself answered a pipeline with E_OUTOFMEMORY.
++/// On an 8 GB card with 32 GB of RAM that happens while the world loads, when
++/// commit is short for a moment; recorded as a refusal, the pipeline stayed
++/// missing for the whole run (1,197 of them in run 20261202-162023, the scene
++/// drawn without them). Put off instead, as the guard's own refusals are: the
++/// maker tries again after `RETRY_AFTER_MS`. At most `DRIVER_OOM_RETRIES`
++/// times per pipeline, so a pipeline the driver can never make is still
++/// refused in the end.
++pub(crate) fn defer_driver_oom(key: &str) -> bool {
++    use std::collections::HashMap;
++    use std::sync::{Mutex, OnceLock};
++    const DRIVER_OOM_RETRIES: u32 = 60;
++    static TRIES: OnceLock<Mutex<HashMap<String, u32>>> = OnceLock::new();
++    static DEFERRED_OOM: AtomicU64 = AtomicU64::new(0);
++    let mut tries = TRIES.get_or_init(Default::default).lock().unwrap_or_else(|e| e.into_inner());
++    let n = tries.entry(key.to_owned()).or_insert(0);
++    *n += 1;
++    if *n > DRIVER_OOM_RETRIES {
++        return false;
++    }
++    let total = DEFERRED_OOM.fetch_add(1, Ordering::Relaxed) + 1;
++    if total == 1 || total.is_power_of_two() {
++        let f = figures_now();
++        tracing::warn!(
++            so_far = total,
++            free_commit_mb = f.map_or(0, |f| f.free_commit >> 20),
++            "driver out of memory making a pipeline: put off, made again later (XBOX-Inspector)"
++        );
++    }
++    DEFERRED.set(true);
++    true
++}
++
+ /// Whether a compile on this thread was refused by the guard since the last
+ /// call. A pipeline whose compile was refused so is not refused for good: it
+ /// is made again later (`pipeline::make`).
+--- a/crates/victory-gpu/src/pipeline/refused.rs
++++ b/crates/victory-gpu/src/pipeline/refused.rs
+@@ -227,6 +227,10 @@
+ ) {
+     let key = key(shaders);
+     let hr = error.code().0 as u32;
++    // XBOX-Inspector: a driver out of memory is a pause, not a verdict.
++    if hr == 0x8007_000e && crate::memguard::defer_driver_oom(&key) {
++        return;
++    }
+     let host = crate::host::host();
+     let removed = host
+         // SAFETY: a plain query of the device.

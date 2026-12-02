@@ -1,0 +1,10 @@
+[package]
+name = "xbs-render"
+description = "Texture residency, heap placement, staging reuse, dirty ranges and frame pacing (ported from kelvaroq)"
+version.workspace = true
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]

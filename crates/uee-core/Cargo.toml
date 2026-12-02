@@ -1,0 +1,6 @@
+[package]
+name = "uee-core"
+description = "UEE error taxonomy, lifecycle controller and event trace"
+version.workspace = true
+edition.workspace = true
+license.workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "xbs-shim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "xbs_shim"
+crate-type = ["cdylib"]
+# The DLL exports symbols named after kernel32 functions, so a test harness
+# linked from this crate would bind those names to its own stubs. The shim is
+# exercised through the launch pipeline instead.
+test = false
+doctest = false
+
+[dependencies]
+xbs-dstorage-abi.workspace = true
+sha2.workspace = true

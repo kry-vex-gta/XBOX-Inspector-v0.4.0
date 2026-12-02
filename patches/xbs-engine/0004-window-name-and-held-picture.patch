@@ -1,0 +1,72 @@
+--- a/crates/victory-gpu/src/host.rs
++++ b/crates/victory-gpu/src/host.rs
+@@ -14291,18 +14291,17 @@
+             }
+         }
+         if self.caption.is_none() {
+-            // The window's own text, read without a message.
+-            let mut buffer = vec![0u16; 512];
+-            // SAFETY: a window handle and a buffer of that length.
+-            let n = unsafe { InternalGetWindowText(hwnd, &mut buffer) };
+-            buffer.truncate(n.max(0) as usize);
+-            self.caption = Some(buffer);
++            // XBOX-Inspector: one fixed name. The title's own text (a region
++            // name such as "Americas" in some builds) is not shown.
++            let _ = InternalGetWindowText;
++            let name = std::env::var("VICTORY_WINDOW_NAME").unwrap_or_else(|_| "XBOX-Inspector v0.4.0".into());
++            self.caption = Some(name.encode_utf16().collect());
+         }
+         let Some(caption) = &self.caption else { return };
+         // With frame generation showing more frames than are rendered, both rates.
+         let text = match crate::streamline::shown_per_frame() {
+-            1 => format!(" | VIctory-NVIDIA {fps:.0} fps {ms:.1} ms/frame {draws:.0} draws/frame"),
+-            per => format!(" | VIctory-NVIDIA {fps:.0} fps (frame gen {:.0} fps) {ms:.1} ms/frame {draws:.0} draws/frame", fps * f64::from(per)),
++            1 => format!(" | {fps:.0} FPS {ms:.1} ms"),
++            per => format!(" | {fps:.0} FPS (frame gen {:.0}) {ms:.1} ms", fps * f64::from(per)),
+         };
+         let mut text: Vec<u16> = caption.iter().copied().chain(text.encode_utf16()).collect();
+         text.push(0);
+@@ -14771,6 +14770,13 @@
+             #[cfg(feature = "diagnostics")]
+             crate::replay::record::present(texture, state);
+             let mut showing = crate::timeline::span("the host's Present");
++            // Frames that lack the pipelines being made: the last whole
++            // picture stays (`crate::pipeline::hold_present`, from foxhound).
++            if crate::pipeline::hold_present() {
++                showing.end();
++                crate::sampled::wake_pending();
++                return Some(false);
++            }
+             // Frame generation: the frame's markers, constants and tags.
+             let presenting = crate::streamline::present_begins(
+                 frame,
+@@ -16186,7 +16192,7 @@
+         CreateWindowExW(
+             ex,
+             CLASS,
+-            w!("VIctory"),
++            w!("XBOX-Inspector v0.4.0"),
+             WS_OVERLAPPEDWINDOW | WS_VISIBLE,
+             at,
+             at,
+--- a/crates/victory-hle/src/modules/lifecycle.rs
++++ b/crates/victory-hle/src/modules/lifecycle.rs
+@@ -458,6 +458,9 @@
+     let (orig_w, orig_h) = (width, height);
+     let (x, y, width, height) = fit(parent, x, y, width, height);
+     let (ex_style, x, y) = offscreen_at_creation(parent, ex_style, x, y);
++    // XBOX-Inspector: a top-level window of the title carries our name, not the
++    // title's (some builds name it after their region, "Americas").
++    let name = if parent.is_null() { w!("XBOX-Inspector v0.4.0") } else { name };
+     // SAFETY: the title's own arguments, forwarded (the size fitted).
+     let hwnd = unsafe {
+         wm::CreateWindowExW(
+@@ -486,6 +489,8 @@
+     let (orig_w, orig_h) = (width, height);
+     let (x, y, width, height) = fit(parent, x, y, width, height);
+     let (ex_style, x, y) = offscreen_at_creation(parent, ex_style, x, y);
++    // XBOX-Inspector: see `CreateWindowExW`.
++    let name: PCSTR = if parent.is_null() { c"XBOX-Inspector v0.4.0".as_ptr().cast() } else { name };
+     // SAFETY: the title's own arguments, forwarded (the size fitted).
+     let hwnd = unsafe {
+         wm::CreateWindowExA(

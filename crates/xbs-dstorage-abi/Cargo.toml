@@ -1,0 +1,9 @@
+[package]
+name = "xbs-dstorage-abi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Xbox (GDK) and desktop DirectStorage ABI layouts and the request adapter between them"
+
+[dependencies]
+miniz_oxide = "0.9.1"

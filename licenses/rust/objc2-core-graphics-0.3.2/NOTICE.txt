@@ -1,0 +1,5 @@
+This crate's registry archive does not ship a separate licence file.
+Crate: objc2-core-graphics 0.3.2
+Declared licence (from its Cargo.toml): Zlib OR Apache-2.0 OR MIT
+See the crate's Cargo.toml in the cargo registry for the authoritative
+licence declaration; the licence text is available from the crate source.

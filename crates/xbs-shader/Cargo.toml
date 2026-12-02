@@ -1,0 +1,19 @@
+[package]
+name = "xbs-shader"
+description = "Combined console shader recompiler: RPF carving, leonida/victory translator cascade, dxil.dll validation, content-addressed cache."
+version.workspace = true
+edition = "2021"
+# Links the GPL-3.0-or-later translators of mandy (leonida-shader) and VIctory (victory-shader).
+license = "GPL-3.0-or-later"
+
+[dependencies]
+leonida-shader = { path = "../../third_party/leonida-shader" }
+victory-shader = { path = "../../third_party/victory-shader" }
+nvidia-shader = { path = "../../third_party/nvidia-shader" }
+foxhound-shader = { path = "../../third_party/foxhound-shader" }
+belobug-shader = { path = "../../third_party/belobug-shader" }
+dexnom-shader = { path = "../../third_party/dexnom-shader" }
+miniz_oxide = "0.9.1"
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
