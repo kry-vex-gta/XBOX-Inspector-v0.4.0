@@ -1,55 +1,61 @@
-# Происхождение и благодарности
+# Attribution and Component Provenance
 
-XBOX-Inspector 0.2.0 — независимая реализация на Rust. Использованы:
+XBOX-Inspector is an independent Rust implementation and integration project.
 
-- **legacy format-analysis reference** (MIT) — базовые наблюдения форматов RPF9/RDS5/ETPF/Bink,
-  референсные парсеры (`rds5.py`, `rpf9_video.py`, `rpf9.py`, `pe_intake.py`)
-  и проверочные индексы (`Claims.json`, `VIDEO_FRESH_SCAN.json`,
-  `Unified_Source_Verification.jsonl`), включённые в `indexes/` с привязкой
-  к снимку. Код переписан на Rust; исходники Python сохранены как база знаний.
-- **SixNG** (holdmysocks) — наблюдение заголовка RPF9 (word_04 как граница
-  кандидата каталога).
-- **PercyStar** (rpatty-dev) — наблюдения буферов вершин/мешлетов RAGE 9.
-- **IETF RFC 1950** — формат ZLIB; независимая проверка через miniz_oxide
-  (flate2 rust_backend).
-- **Microsoft** — формат PE, FSCTL_QUERY_ALLOCATED_RANGES, спецификация DXIL.
-- **Autodesk Scaleform** — документация обмена ActionScript ↔ приложение.
-- **XCL** — отдельный процесс, который можно выбрать для команды `boot-xcl`.
-  Его код и бинарники не входят в поставку; опыты описаны в
-  [журнале запуска](docs/BOOT_CHAIN.md).
-- **Leonida / ScarlettX / Xbox2Windows / OpenScarlett / XValkyrie** — оценка
-  происхождения и лицензий в [матрице компонентов](docs/EXTERNAL_COMPONENTS.md).
-- **Microsoft windows-rs** — закреплённые в Cargo.lock привязки Win32, DXGI и D3D12.
-  Используются публичные заголовки и интерфейсы Windows.
+The repository contains original code, adapted code, documented interfaces, and third-party dependencies. Every imported or adapted component must retain its applicable copyright and license notice.
 
-## Компоненты 0.4.0 (Этап 2)
+## Project components
 
-- **kelvaroq** (GPL-3.0-or-later) — `native/kelvaroq-render` перенесён целиком в
-  `crates/xbs-render`: проба резидентности блоками по 64 КиБ (`residency`),
-  размещение в heap (`heap_ranges`), пул staging по классам (`upload_pool`),
-  ограниченные наборы грязных диапазонов (`dirty_ranges`), точные границы
-  изменений (`shadow_bytes`), окна кадровых интервалов (`pacing`), кадровый
-  монитор (`stats_ring`), планы строк тайлов (`texel_rows`), слоты сравнения
-  (`compare_slots`). Единственное изменение — добавленные `DirtyRanges::len`
-  и `is_empty` для отчёта. Лицензия крейта оставлена GPL-3.0-or-later.
-- **VIctory-NVIDIA-main** — `crates/victory-gpu/src/streamline/plan.rs`
-  (режимы DLSS, размеры рендера, состояния FidelityFX, постоянные камеры),
-  `streamline/fg_rect.rs` (полоса кадровой генерации, поиск letterbox,
-  гистерезис) и арифметика `crates/victory-loader/src/frame_rate.rs`
-  (кадровое время, таблица интервалов 60/120 Гц) перенесены в
-  `crates/xbs-upscale`. Патчи байтов образа игры из `frame_rate.rs`
-  (`SITES`, `replacement`) **не** переносились: этот проект не пишет в образы игр.
-- **VIctory-main**, **foxhound-main**, **belobug** — проанализированы (см.
-  `AUDIT.md` и `reports/STAGE-2.md`); их рендерные патчи не переносились:
-  changed-page пришёл с портом kelvaroq, DLSS-ветка foxhound дублирует уже
-  взятый VIctory-NVIDIA, а патчи шейдеров belobug не к чему приложить в этом
-  движке. Код игровых файлов не читался и не включался.
+The module origin and integration boundaries are documented in:
 
-## Двоичные компоненты 0.4.0
+```text
+engine/MODULES.md
+third_party/README.md
+licenses/
+```
 
-- **Microsoft DirectStorage** (`Microsoft.Direct3D.DirectStorage` 1.3.0,
-  `native/bin/x64/dstorage.dll` и `dstoragecore.dll` с `api.nuget.org`) —
-  включён без изменений, распространяется по лицензии Microsoft в составе
-  пакета NuGet. Раскладывается рядом с шимом и обслуживает `DStorageGetFactory`.
+These files identify:
 
-Игровые файлы исходной сборки не включены в поставку и не модифицировались.
+- the source project;
+- the imported or adapted path;
+- the applicable license;
+- the local destination;
+- integration changes;
+- excluded components;
+- redistribution notes.
+
+## Standards and public specifications
+
+The project uses public technical specifications and interfaces including:
+
+- Portable Executable format documentation;
+- Direct3D 12 and DXGI interfaces;
+- DirectStorage interfaces;
+- DXIL validation interfaces;
+- ZLIB and related public format specifications;
+- Windows API documentation;
+- Rust ecosystem dependency metadata.
+
+Use of a public interface does not imply endorsement by the specification owner.
+
+## Third-party dependencies
+
+Rust dependency license files are retained under:
+
+```text
+licenses/rust/
+```
+
+Third-party source and shader components are documented under:
+
+```text
+third_party/
+```
+
+Each component remains subject to its original license and notice requirements.
+
+## Distribution boundary
+
+No proprietary game assets, game archives, user credentials, private package data, or private runtime logs are included in this repository.
+
+The repository contains source code, documentation, reports, build resources, and the separately identified Windows delivery artifact.
