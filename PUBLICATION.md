@@ -1,27 +1,41 @@
-# XBOX-Inspector — publication bundle
+# XBOX-Inspector — Public Distribution
 
-This folder is a publication-ready copy of the project for source review and forks.
+This directory is a sanitized publication copy of the XBOX-Inspector source tree.
 
-Included:
+## Included
 
-- `Inspector.exe`;
-- the Rust workspace and source crates;
-- `engine` source materials;
-- `assets`, `scripts`, `tools`, `third_party`, `licenses`;
-- documentation, reports and attribution files;
-- source materials required by forks.
+- the Rust workspace;
+- the `xbs-engine` source tree;
+- Windows x64 build and staging scripts;
+- Direct3D 12 and DirectStorage interface code;
+- shader translation and validation components;
+- third-party notices and dependency license records;
+- documentation, reports, tests, and source indexes;
+- the Windows x64 delivery artifact `Inspector.exe`.
 
-Excluded from this copy:
+## Excluded
 
-- root and nested Cargo `target` directories;
-- local `work` directories;
-- temporary logs, dumps, ETL files, temporary files and backup files;
-- local crash/debug/stdout/stderr/shim journal files;
-- CI workflow files that are not required for the published source bundle.
+The publication copy does not include:
 
-The source workspace was not modified. This copy contains neutralized documentation paths and does not contain user-specific runtime reports. The executable is included for convenience; a reproducible build remains the authoritative way to produce it from the pinned `Cargo.lock`.
+- Cargo build output directories;
+- local runtime work directories;
+- temporary logs;
+- crash dumps;
+- ETL traces;
+- debugger session files;
+- credentials or access tokens;
+- machine-specific absolute paths;
+- private package data;
+- unrelated launcher or user-interface projects;
+- game archives or proprietary game assets.
 
-Build checks:
+## Reproducibility
+
+The executable included in this directory is a convenience delivery artifact.
+
+The authoritative build process is the source workspace together with the pinned manifests and `Cargo.lock`.
+
+Recommended checks:
 
 ```powershell
 cargo fmt --all -- --check
@@ -30,4 +44,32 @@ cargo test --workspace --locked --offline
 cargo build --release --locked --offline
 ```
 
-Do not commit local absolute paths, runtime logs, memory dumps, credentials, tokens or machine-specific reports to a fork.
+The exact result can depend on the installed Rust toolchain, Windows SDK, compiler target, and host hardware.
+
+## Path hygiene
+
+Do not commit:
+
+- absolute user paths;
+- local usernames;
+- access tokens;
+- credentials;
+- private crash dumps;
+- runtime package files;
+- generated build directories;
+- unreviewed binary artifacts.
+
+## Licensing
+
+The root `LICENSE` file contains the GPL-3.0-or-later license text used for GPL-covered engine and translator components.
+
+Independent crates and third-party dependencies may use different licenses. Their notices are retained in:
+
+```text
+licenses/
+third_party/
+ATTRIBUTION.md
+engine/MODULES.md
+```
+
+Review the applicable notice before redistributing a modified component.
